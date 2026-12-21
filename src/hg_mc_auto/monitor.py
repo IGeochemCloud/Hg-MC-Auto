@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import time
 from pathlib import Path
-from typing import Dict, Iterator, Set
+from typing import Dict, Iterator, List, Optional, Set, Union
 
 from .export_monitor import wait_for_stable_file
 from .quality_control import QCPacket, packets_from_result_file
@@ -12,12 +12,12 @@ SUPPORTED_RESULT_EXTENSIONS = {".json", ".csv", ".xlsx", ".xls"}
 
 
 def changed_result_files(
-    directory: str | Path,
-    seen: Dict[str, int] | None = None,
-) -> list[Path]:
+    directory: Union[str, Path],
+    seen: Optional[Dict[str, int]] = None,
+) -> List[Path]:
     """Return result files whose modification time changed since the last scan."""
     state = seen if seen is not None else {}
-    changed: list[Path] = []
+    changed: List[Path] = []
     for path in sorted(Path(directory).iterdir()):
         if not path.is_file() or path.suffix.lower() not in SUPPORTED_RESULT_EXTENSIONS:
             continue
@@ -30,7 +30,7 @@ def changed_result_files(
 
 
 def monitor_results(
-    directory: str | Path,
+    directory: Union[str, Path],
     *,
     element: str = "hg",
     interval: float = 2.0,

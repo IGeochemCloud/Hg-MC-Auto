@@ -4,7 +4,7 @@ import asyncio
 import platform
 import threading
 from pathlib import Path
-from typing import Any, Callable, Dict, List
+from typing import Any, Dict, List, Optional
 
 from hg_mc_auto import __version__
 from hg_mc_auto.core import REGISTRY
@@ -62,8 +62,8 @@ class MCPServer:
         element: str,
         task: str,
         *,
-        data_path: str | None = None,
-        output_dir: str | None = None,
+        data_path: Optional[str] = None,
+        output_dir: Optional[str] = None,
         language: str = "en",
     ) -> Dict[str, Any]:
         workflow = resolve_workflow_for_element(element)
@@ -180,35 +180,35 @@ else:
             raise ToolError(str(message)) from exc
 
     @mcp_app.tool(name="list_elements", description="List registered isotope elements and their support maturity.")
-    def list_elements_tool() -> list[str]:
+    def list_elements_tool() -> List[str]:
         return server.list_elements()
 
     @mcp_app.tool(name="get_element_info", description="Get metadata, supported tasks, and maturity for an element.")
-    def get_element_info_tool(name: str) -> dict[str, Any]:
+    def get_element_info_tool(name: str) -> Dict[str, Any]:
         return call_tool(lambda: server.get_element_info(name))
 
     @mcp_app.tool(name="resolve_workflow", description="Resolve an element workflow and its supported tasks.")
-    def resolve_workflow_tool(element: str) -> dict[str, Any]:
+    def resolve_workflow_tool(element: str) -> Dict[str, Any]:
         return call_tool(lambda: server.resolve_workflow(element))
 
     @mcp_app.tool(name="run_element_task", description="Resolve a task route. This currently reports the target script; it does not launch the scientific workflow.")
-    def run_element_task_tool(element: str, task: str, language: str = "en") -> dict[str, Any]:
+    def run_element_task_tool(element: str, task: str, language: str = "en") -> Dict[str, Any]:
         return call_tool(lambda: server.run_element_task(element, task, language=language))
 
     @mcp_app.tool(name="run_agent_plan", description="Build an ordered task plan for a registered element; does not execute instrument operations.")
-    def run_agent_plan_tool(element: str, tasks: list[str], language: str = "en") -> dict[str, Any]:
+    def run_agent_plan_tool(element: str, tasks: List[str], language: str = "en") -> Dict[str, Any]:
         return call_tool(lambda: server.run_agent_plan(element, tasks, language=language))
 
     @mcp_app.tool(name="list_platforms", description="List supported operating systems.")
-    def list_platforms_tool() -> list[str]:
+    def list_platforms_tool() -> List[str]:
         return server.list_platforms()
 
     @mcp_app.tool(name="project_summary", description="Return project version, supported elements, and platform summary.")
-    def project_summary_tool() -> dict[str, Any]:
+    def project_summary_tool() -> Dict[str, Any]:
         return server.project_summary()
 
     @mcp_app.tool(name="create_qc_packet", description="Create a structured, human-review-required QC packet from a JSON, CSV, or Excel result file.")
-    def create_qc_packet_tool(path: str, element: str = "hg") -> dict[str, Any]:
+    def create_qc_packet_tool(path: str, element: str = "hg") -> Dict[str, Any]:
         from hg_mc_auto.quality_control import packet_from_result_file
 
         return call_tool(lambda: packet_from_result_file(path, element=element).to_dict())

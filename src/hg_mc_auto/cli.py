@@ -4,6 +4,7 @@ import json
 import platform
 import sys
 from pathlib import Path
+from typing import Optional
 
 import typer
 
@@ -98,8 +99,8 @@ def run_command(
     element: str = typer.Option("hg", "--element", "-e", help="Element to execute, such as hg, fe, or cd."),
     task: str = typer.Option("export", "--task", "-t", help="Element task to dispatch."),
     language: str = typer.Option("en", "--language", "-l", help="UI language code such as en or zh."),
-    data_path: str | None = typer.Option(None, "--data-path", help="Optional data path for the selected task."),
-    output_dir: str | None = typer.Option(None, "--output-dir", help="Optional output directory for result files."),
+    data_path: Optional[str] = typer.Option(None, "--data-path", help="Optional data path for the selected task."),
+    output_dir: Optional[str] = typer.Option(None, "--output-dir", help="Optional output directory for result files."),
 ) -> None:
     """Dispatch a supported task for a registered element."""
     try:
@@ -221,7 +222,7 @@ def user_guide(
 @app.command("qc")
 def quality_control_command(
     input_path: Path = typer.Option(..., "--input", "-i", exists=True, readable=True, help="JSON file with element, run_id, metrics, results, and flags."),
-    output_path: Path | None = typer.Option(None, "--output", "-o", help="Optional JSON output path."),
+    output_path: Optional[Path] = typer.Option(None, "--output", "-o", help="Optional JSON output path."),
     request_llm: bool = typer.Option(False, "--llm", help="Request advisory LLM interpretation after packet creation."),
     language: str = typer.Option("en", "--language", "-l", help="Assessment language: en or zh."),
     model: str = typer.Option("orcarouter/auto", "--model", help="OpenAI-compatible model identifier."),
@@ -331,7 +332,7 @@ def mcp_command(
 @app.command("release")
 def release_command(
     action: str = typer.Option("help", "--action", "-a", help="Action: check, build, publish, sync."),
-    version: str | None = typer.Option(None, "--version", help="Version tag to publish, e.g. 0.1.1."),
+    version: Optional[str] = typer.Option(None, "--version", help="Version tag to publish, e.g. 0.1.1."),
     message: str = typer.Option("chore: release", "--message", help="Git commit message used by the sync flow."),
 ) -> None:
     """Provide a release workflow for PyPI and GitHub synchronization."""

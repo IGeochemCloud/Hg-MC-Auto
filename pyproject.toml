@@ -7,13 +7,18 @@ name = "hg-mc-auto"
 version = "0.1.1"
 description = "Element-aware automation toolkit for isotope analysis workflows."
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.8"
 authors = [{ name = "IGeochemCloud" }]
 license = { text = "MIT" }
 keywords = ["isotope", "mc-icp-ms", "automation", "mcp", "agent"]
-dependencies = ["typer>=0.12,<1.0"]
+dependencies = [
+  "typer>=0.12.5,<0.13",
+  "click>=8.1,<8.2",
+  "shellingham>=1.5,<2",
+]
 classifiers = [
   "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.8",
   "Programming Language :: Python :: 3.9",
   "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
@@ -23,10 +28,20 @@ classifiers = [
 ]
 
 [project.optional-dependencies]
-ml = ["scikit-learn>=1.6", "xgboost>=2.1", "joblib>=1.2"]
+ml = [
+  "numpy>=1.24,<1.25",
+  "pandas>=1.5,<2.1",
+  "scikit-learn>=1.3,<1.4",
+  "xgboost>=1.7,<2.0",
+  "joblib>=1.2,<2",
+  "openpyxl>=3.0,<4",
+]
 mcp = ["mcp>=2.0; python_version >= '3.10'"]
-excel = ["pandas>=1.5", "openpyxl>=3.0"]
-release = ["build>=1.2", "twine>=5.0"]
+excel = [
+  "pandas>=1.5,<2.1",
+  "openpyxl>=3.0,<4",
+]
+release = ["build>=1.2,<2", "twine>=5.0,<6"]
 
 [project.urls]
 Homepage = "https://github.com/IGeochemCloud/Hg-MC-Auto"
@@ -45,58 +60,17 @@ package-dir = {"" = "src"}
 where = ["src"]
 
 [tool.ruff]
-# Only check src/ and tests/ — scripts/ are standalone analysis tools.
 src = ["src", "tests"]
 
 [tool.ruff.lint]
-# Core error rules only — catch real bugs, not style issues.
-# Ignore: pyupgrade (UP), blind-except (BLE), f-string style (F541),
-# naming (N), simplification (SIM), comprehension (C4), security (S),
-# pylint (PL), pie (PIE), flake8-builtins (B), ruff rules (RUF).
-ignore = [
-    "UP",      # pyupgrade style suggestions
-    "BLE",     # blind except (style)
-    "F541",    # f-string without placeholder (style)
-    "F811",    # redefinition of unused name (often intentional)
-    "N",       # naming conventions
-    "SIM",     # simplification suggestions
-    "C4",      # comprehension suggestions
-    "S",       # security/bandit rules
-    "PL",      # pylint rules
-    "PIE",     # pie recommendations
-    "B",       # flake8-builtins
-    "RUF",     # ruff-specific rules
-    "FBT",     # boolean/truthy
-    "FA",      # flake8-attribution
-    "FURB",    # refurb suggestions
-    "PGH",     # pygrep-hooks
-    "PERF",    # performance
-    "RSE",     # raise statement
-    "TRY",     # tryceratops
-    "C90",     # mccabe complexity
-    "ANN",     # annotation rules (too strict for now)
-    "D",       # docstring rules
-    "EM",      # exception messages
-    "ISC",     # implicit string concatenation
-    "ICN",     # import conventions
-    "INP",     # implicit namespace
-    "PIE810",  # non-pep585-type-aliases
-    "RET",     # return statement
-    "T20",     # print statement
-    "TCH",     # type-checking
-    "TD",      # todo
-    "TID",     # tid
-    "ARG",     # unused arguments
-    "COM",     # commas
-    "D203",    # 1-blank-line-before-class
-    "D213",    # multi-line-summary-second-line
-    "I001",    # import sorting (style)
-    "E402",    # import not at top of file (style)
-    "E722",    # bare except (style, intentional in some cases)
-    "F401",    # unused import (style)
-    "F841",    # unused variable (style)
-]
 select = ["E4", "E7", "E9", "F", "I"]
+ignore = [
+    "UP", "BLE", "F541", "F811", "N", "SIM", "C4", "S", "PL",
+    "PIE", "B", "RUF", "FBT", "FA", "FURB", "PGH", "PERF", "RSE",
+    "TRY", "C90", "ANN", "D", "EM", "ISC", "ICN", "INP", "PIE810",
+    "RET", "T20", "TCH", "TD", "TID", "ARG", "COM", "D203", "D213",
+    "I001", "E402", "E722", "F401", "F841",
+]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/*" = ["F401"]  # Allow unused imports in test files
+"tests/*" = ["F401"]

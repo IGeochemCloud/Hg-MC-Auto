@@ -3,6 +3,7 @@ import platform
 import subprocess
 import sys
 from pathlib import Path
+from typing import Optional
 
 import typer
 
@@ -417,8 +418,8 @@ def run_command(
     element: str = typer.Option("hg", "--element", "-e", help="Element to execute, such as hg, fe, or cd."),
     task: str = typer.Option("export", "--task", "-t", help="Element task to dispatch."),
     language: str = typer.Option("en", "--language", "-l", help="UI language code such as en or zh."),
-    data_path: str | None = typer.Option(None, "--data-path", help="Optional data path for the selected task."),
-    output_dir: str | None = typer.Option(None, "--output-dir", help="Optional output directory for result files."),
+    data_path: Optional[str] = typer.Option(None, "--data-path", help="Optional data path for the selected task."),
+    output_dir: Optional[str] = typer.Option(None, "--output-dir", help="Optional output directory for result files."),
 ) -> None:
     """Dispatch a supported task for a registered element."""
     try:

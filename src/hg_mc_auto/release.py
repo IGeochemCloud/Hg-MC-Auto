@@ -8,13 +8,14 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
+from typing import List, Optional, Union
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 PYPROJECT = PROJECT_ROOT / "pyproject.toml"
 
 
-def run_cmd(cmd: str | list[str], *, cwd: str | Path | None = None, check: bool = True) -> subprocess.CompletedProcess[str]:
+def run_cmd(cmd: Union[str, List[str]], *, cwd: Optional[Union[str, Path]] = None, check: bool = True) -> subprocess.CompletedProcess[str]:
     if isinstance(cmd, str):
         shell = True
         final_cmd = cmd
@@ -147,7 +148,7 @@ def sync_github_and_pypi(version: str, message: str, *, dry_run: bool = False) -
     return {"status": "synced", "version": version, "tag": version, "github_release": release}
 
 
-def app(action: str | list[str] | None = None) -> None:
+def app(action: Optional[Union[str, List[str]]] = None) -> None:
     if action is None:
         action = "help"
 

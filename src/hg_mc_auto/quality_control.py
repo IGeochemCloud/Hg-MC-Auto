@@ -8,7 +8,7 @@ import urllib.request
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Dict, List, Mapping
+from typing import Any, Dict, List, Mapping, Optional, Union
 
 
 SCHEMA_VERSION = "qc.v1"
@@ -74,7 +74,7 @@ def build_qc_packet(
     run_id: str,
     metrics: Mapping[str, Any],
     results: Mapping[str, Any],
-    flags: List[Mapping[str, Any] | QCFlag],
+    flags: List[Union[Mapping[str, Any], QCFlag]],
 ) -> QCPacket:
     normalized_flags = [
         flag if isinstance(flag, QCFlag) else normalize_qc_result(flag)
@@ -110,10 +110,10 @@ def _read_result_rows(path: Path) -> List[Dict[str, Any]]:
 
 
 def packet_from_result_file(
-    path: str | Path,
+    path: Union[str, Path],
     *,
     element: str = "hg",
-    run_id: str | None = None,
+    run_id: Optional[str] = None,
     quality_threshold: float = 0.5,
 ) -> QCPacket:
     """Adapt a single result row into qc.v1 without sending raw files to an LLM."""
@@ -183,7 +183,7 @@ def _packet_from_result_row(
                 return row[name]
         return None
 
-    def number(value: Any) -> float | None:
+    def number(value: Any) -> Optional[float]:
         try:
             return float(value) if value is not None else None
         except (TypeError, ValueError):
@@ -314,7 +314,7 @@ def request_llm_assessment(
     model: str = "orcarouter/auto",
     language: str = "en",
     base_url: str = "https://api.orcarouter.ai/v1",
-    api_key: str | None = None,
+    api_key: Optional[str] = None,
     timeout: int = 30,
 ) -> Dict[str, Any]:
     """Request an advisory interpretation from an OpenAI-compatible provider."""

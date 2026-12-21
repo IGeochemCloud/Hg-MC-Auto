@@ -365,6 +365,13 @@ pip install -e .
 hgmc --help
 ```
 
+### Windows 7 compatibility
+
+For offline laboratory computers running Windows 7, use the portable builder
+at `scripts/build-portable.bat`. The portable build uses Python 3.8.10 and
+prebuilt local wheels. MCP support is not available on Python 3.8; MCP-enabled
+features require Python 3.10 or newer.
+
 ---
 
 ## 5) 🚦 Release status

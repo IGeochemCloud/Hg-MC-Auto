@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Dict, Iterable, List, Optional
+from typing import Dict, Iterable, List, Optional, Tuple
 
 
 @dataclass
@@ -11,7 +11,7 @@ class ElementSpec:
     description: str
     default_workflow: str = "default"
     supported_tasks: List[str] = field(default_factory=list)
-    default_extensions: tuple[str, ...] = (".dat", ".log", ".csv", ".xlsx")
+    default_extensions: Tuple[str, ...] = (".dat", ".log", ".csv", ".xlsx")
     support_status: str = "planned"
     metadata: Dict[str, object] = field(default_factory=dict)
 

@@ -2,10 +2,11 @@ from __future__ import annotations
 
 import time
 from pathlib import Path
+from typing import Optional, Tuple, Union
 
 
 def wait_for_stable_file(
-    path: str | Path,
+    path: Union[str, Path],
     *,
     timeout: float = 90.0,
     poll_interval: float = 0.5,
@@ -21,7 +22,7 @@ def wait_for_stable_file(
 
     target = Path(path)
     deadline = time.monotonic() + timeout
-    previous_state: tuple[int, int] | None = None
+    previous_state: Optional[Tuple[int, int]] = None
     unchanged_samples = 0
 
     while time.monotonic() < deadline:

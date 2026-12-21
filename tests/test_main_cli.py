@@ -87,6 +87,7 @@ class TestMainCli(unittest.TestCase):
         self.assertEqual(result.exit_code, 0)
         self.assertIn("Hg 常规流程", result.output)
 
+    @unittest.skipUnless(sys.version_info >= (3, 10), "MCP SDK requires Python 3.10+")
     def test_stdio_mcp_handshake_lists_and_calls_tools(self):
         import shutil
         from mcp import ClientSession, StdioServerParameters
