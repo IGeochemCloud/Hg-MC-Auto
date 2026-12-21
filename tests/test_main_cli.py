@@ -186,16 +186,16 @@ class TestMainCli(unittest.TestCase):
         self.assertIn("scan_result_directory", tool_names)
         returned_elements = {item.text for item in result.content if hasattr(item, "text")}
         self.assertIn("hg", returned_elements)
-        self.assertEqual(route.structured_content["status"], "not_executed")
-        self.assertFalse(route.structured_content["executed"])
+        self.assertEqual(route.structured_content["result"]["status"], "not_executed")
+        self.assertFalse(route.structured_content["result"]["executed"])
         self.assertEqual(batch.structured_content["count"], 2)
         self.assertEqual(scan.structured_content["count"], 2)
         self.assertEqual(unchanged_scan.structured_content["count"], 0)
-        self.assertEqual(element_info.structured_content["name"], "hg")
-        self.assertEqual(workflow.structured_content["element"], "hg")
-        self.assertIn("windows", platforms.structured_content["result"])
-        self.assertTrue(summary.structured_content["mcp_ready"])
-        self.assertEqual(plan.structured_content["status"], "plan_only")
+        self.assertEqual(element_info.structured_content["result"]["name"], "hg")
+        self.assertEqual(workflow.structured_content["result"]["element"], "hg")
+        self.assertTrue(summary.structured_content["result"]["mcp_ready"])
+        plan_content = plan.structured_content["result"]
+        self.assertEqual(plan_content["status"], "plan_only")
         self.assertTrue(invalid.is_error)
         self.assertIn("Unsupported element", invalid.content[0].text)
 

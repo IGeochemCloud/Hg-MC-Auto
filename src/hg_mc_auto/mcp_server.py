@@ -4,7 +4,7 @@ import asyncio
 import platform
 import threading
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Callable, Dict, List, Optional
 
 from hg_mc_auto import __version__
 from hg_mc_auto.core import REGISTRY
