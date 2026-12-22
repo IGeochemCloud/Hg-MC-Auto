@@ -20,6 +20,8 @@ set "PACKAGE_NAME=Hg-MC-Auto-Portable-Win64"
 set "WHEELS_DIR=%~dp0wheels"
 set "PYTHON_ZIP=%~dp0python-3.8.10-embed-amd64.zip"
 set "SCRIPT_DIR=%~dp0"
+set "SOURCE_ROOT=%SCRIPT_DIR%.."
+if not exist "%SOURCE_ROOT%\src" set "SOURCE_ROOT=%SCRIPT_DIR%"
 set "PACKAGE_DIR=%SCRIPT_DIR%%PACKAGE_NAME%"
 set "GET_PIP=%SCRIPT_DIR%get-pip.py"
 
@@ -51,6 +53,26 @@ if exist "%PACKAGE_DIR%" (
 mkdir "%PACKAGE_DIR%"
 mkdir "%PACKAGE_DIR%\python"
 mkdir "%PACKAGE_DIR%\Scripts"
+mkdir "%PACKAGE_DIR%\results"
+
+echo.
+echo Step 0: Copying Hg-MC-Auto workflow files and models...
+echo.
+xcopy "%SOURCE_ROOT%\src" "%PACKAGE_DIR%\src" /E /I /Y >nul
+if errorlevel 1 (
+    echo ERROR: Failed to copy workflow scripts from the repository src folder.
+    pause
+    exit /b 1
+)
+if exist "%SOURCE_ROOT%\model" (
+    xcopy "%SOURCE_ROOT%\model" "%PACKAGE_DIR%\model" /E /I /Y >nul
+)
+if exist "%SOURCE_ROOT%\software_profiles" (
+    xcopy "%SOURCE_ROOT%\software_profiles" "%PACKAGE_DIR%\software_profiles" /E /I /Y >nul
+)
+if exist "%SOURCE_ROOT%\custom_ranges_config.json" (
+    copy /Y "%SOURCE_ROOT%\custom_ranges_config.json" "%PACKAGE_DIR%\custom_ranges_config.json" >nul
+)
 
 echo.
 echo Step 1: Extracting Python %PYTHON_VERSION%...
@@ -92,7 +114,7 @@ if not exist "%WHEELS_DIR%" (
     pause
     exit /b 1
 )
-"%PACKAGE_DIR%\python\python.exe" -m pip install --no-index --find-links "%WHEELS_DIR%" --target "%PACKAGE_DIR%\python\Lib\site-packages" --no-warn-script-location "hg-mc-auto[ml]"
+"%PACKAGE_DIR%\python\python.exe" -m pip install --no-index --find-links "%WHEELS_DIR%" --target "%PACKAGE_DIR%\python\Lib\site-packages" --no-warn-script-location "hg-mc-auto[ml,desktop]"
 
 if errorlevel 1 (
     echo.
@@ -108,7 +130,8 @@ echo.
 REM Create batch launcher that sets PYTHONPATH
 (
 echo @echo off
-echo set "PYTHONPATH=%%~dp0python\Lib\site-packages;%%~dp0python\Lib;%%~dp0python;%%PYTHONPATH%%"
+echo cd /d "%%~dp0"
+echo set "PYTHONPATH=%%~dp0;%%~dp0python\Lib\site-packages;%%~dp0python\Lib;%%~dp0python;%%PYTHONPATH%%"
 echo set "PATH=%%~dp0python;%%~dp0python\Scripts;%%PATH%%"
 echo %%~dp0python\python.exe -m hg_mc_auto.cli %*
 ) > "%PACKAGE_DIR%\Hg-MC-Auto.bat"
@@ -116,13 +139,15 @@ echo %%~dp0python\python.exe -m hg_mc_auto.cli %*
 REM Create Scripts folder with hgmc.exe launcher
 (
 echo @echo off
-echo set "PYTHONPATH=%%~dp0..\python\Lib\site-packages;%%~dp0..\python\Lib;%%~dp0..\python;%%PYTHONPATH%%"
+echo cd /d "%%~dp0.."
+echo set "PYTHONPATH=%%~dp0..;%%~dp0..\python\Lib\site-packages;%%~dp0..\python\Lib;%%~dp0..\python;%%PYTHONPATH%%"
 echo %%~dp0..\python\python.exe -m hg_mc_auto.cli %*
 ) > "%PACKAGE_DIR%\Scripts\hgmc.bat"
 
 (
 echo @echo off
-echo set "PYTHONPATH=%%~dp0..\python\Lib\site-packages;%%~dp0..\python\Lib;%%~dp0..\python;%%PYTHONPATH%%"
+echo cd /d "%%~dp0.."
+echo set "PYTHONPATH=%%~dp0..;%%~dp0..\python\Lib\site-packages;%%~dp0..\python\Lib;%%~dp0..\python;%%PYTHONPATH%%"
 echo %%~dp0..\python\python.exe -m hg_mc_auto.cli %*
 ) > "%PACKAGE_DIR%\Scripts\hg-mc-auto.bat"
 

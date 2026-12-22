@@ -9,6 +9,7 @@
 # 7. 错误处理和用户提示：在整个流程中提供清晰的提示信息和错误处理机制，帮助用户顺利完成配置和导出任务。
 # 通过这个工具，用户可以轻松地为各种地球化学仪器软件创建定制化的数据导出自动化流程，大大提高工作效率和数据处理的规范性。
 import os
+import sys
 import time
 import json
 from datetime import datetime
@@ -20,28 +21,60 @@ from pathlib import Path
 
 from hg_mc_auto.export_monitor import wait_for_stable_file
 
+_desktop_import_errors = []
+
 try:
     import pyautogui
-    import pygetwindow as gw
-    import pyperclip
-    import keyboard
 except Exception as exc:  # pragma: no cover - platform-specific GUI dependency
     pyautogui = None
+    _desktop_import_errors.append(("PyAutoGUI", exc))
+
+try:
+    import pygetwindow as gw
+except Exception as exc:  # pragma: no cover - platform-specific GUI dependency
     gw = None
+    _desktop_import_errors.append(("PyGetWindow", exc))
+
+try:
+    import pyperclip
+except Exception as exc:  # pragma: no cover - platform-specific GUI dependency
     pyperclip = None
+    _desktop_import_errors.append(("pyperclip", exc))
+
+try:
+    import keyboard
+except Exception as exc:  # pragma: no cover - platform-specific GUI dependency
     keyboard = None
-    _desktop_import_error = exc
-else:
-    _desktop_import_error = None
+    _desktop_import_errors.append(("keyboard", exc))
 
 
 def require_desktop_capabilities():
     """Ensure GUI automation libraries are available before running export workflows."""
-    if pyautogui is None or gw is None or pyperclip is None or keyboard is None:
+    missing = [
+        name
+        for name, module in (
+            ("PyAutoGUI", pyautogui),
+            ("PyGetWindow", gw),
+            ("pyperclip", pyperclip),
+            ("keyboard", keyboard),
+        )
+        if module is None
+    ]
+    if missing:
+        failures = "; ".join(
+            f"{name}: {error}" for name, error in _desktop_import_errors
+        )
+        detail = f" Import details: {failures}" if failures else ""
         raise RuntimeError(
-            "Desktop automation is unavailable in this environment. "
-            "This usually means the system is running headless Linux without a GUI. "
-            "The export workflow requires a desktop session."
+            "Desktop automation dependencies are missing: "
+            f"{', '.join(missing)}. Install the 'desktop' extra "
+            "(or rebuild the offline Windows package with its complete wheelhouse)."
+            f"{detail}"
+        )
+    if sys.platform.startswith("linux") and not os.environ.get("DISPLAY"):
+        raise RuntimeError(
+            "No X11 desktop session was detected (DISPLAY is unset). "
+            "Run the export workflow from an interactive Linux desktop session."
         )
 
 
@@ -885,6 +918,7 @@ class EnhancedSetupWizard:
     
     def _record_actions_interactive(self):
         """交互式录制动作，支持重做每一步"""
+        ensure_desktop_ready()
         actions = []
         step_count = 0
         
@@ -1373,12 +1407,14 @@ class MultilingualExportAssistant:
     
     def create_profile(self):
         """创建新的软件配置"""
+        ensure_desktop_ready()
         profile = self.setup_wizard.create_new_profile()
         if profile:
             print(f"{self.lang.t('success')}: {self.lang.t('profile_created', name=profile.software_name)}")
     
     def batch_export(self):
         """批量导出主流程"""
+        ensure_desktop_ready()
         # 选择软件配置
         profile = self._select_profile()
         if not profile:
@@ -1901,6 +1937,7 @@ class MultilingualExportAssistant:
 
 # ==================== 程序入口 ====================
 def main():
+    assistant = None
     try:
         import argparse
 
@@ -1918,14 +1955,17 @@ def main():
         assistant.main_menu()
 
     except KeyboardInterrupt:
-        print(f"\n\n{assistant.lang.t('program_interrupted')}")
+        message = assistant.lang.t('program_interrupted') if assistant else "Program interrupted by user."
+        print(f"\n\n{message}")
     except Exception as e:
-        print(f"\n{assistant.lang.t('program_error', error=str(e))}")
+        message = assistant.lang.t('program_error', error=str(e)) if assistant else str(e)
+        print(f"\n{message}")
         import traceback
         traceback.print_exc()
+        raise SystemExit(1) from e
     finally:
-        print(f"\n{assistant.lang.t('exit')}")
+        if assistant:
+            print(f"\n{assistant.lang.t('exit')}")
 
 if __name__ == "__main__":
-    import sys
     main()

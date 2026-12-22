@@ -129,6 +129,20 @@ def get_script_path(script_name):
 
 def run_script(script_name):
     """Run a Python script in the same directory."""
+    if script_name == "1_Automatic_export.py" and os.name != "nt":
+        if APP_LANGUAGE == "zh":
+            message = (
+                "自动导出需要 Windows 桌面环境和已安装的 Evaluation 软件；"
+                "Linux/macOS 不能执行该 GUI 自动化流程。"
+            )
+        else:
+            message = (
+                "Automatic export requires a Windows desktop session and an installed "
+                "Evaluation application; this GUI automation workflow cannot run on Linux/macOS."
+            )
+        typer.secho(f"[ERROR] {message}", fg=typer.colors.RED, bold=True)
+        return False
+
     script_path = get_script_path(script_name)
 
     if not os.path.exists(script_path):
