@@ -32,7 +32,6 @@ desktop = [
   "PyAutoGUI==0.9.54",
   "PyGetWindow==0.0.9",
   "pyperclip==1.11.0",
-  "keyboard==0.13.5",
   "Pillow==9.5.0; python_version < '3.9'",
   "pywin32==306; platform_system == 'Windows' and python_version < '3.9'",
 ]

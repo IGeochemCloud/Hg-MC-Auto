@@ -41,13 +41,6 @@ except Exception as exc:  # pragma: no cover - platform-specific GUI dependency
     pyperclip = None
     _desktop_import_errors.append(("pyperclip", exc))
 
-try:
-    import keyboard
-except Exception as exc:  # pragma: no cover - platform-specific GUI dependency
-    keyboard = None
-    _desktop_import_errors.append(("keyboard", exc))
-
-
 def require_desktop_capabilities():
     """Ensure GUI automation libraries are available before running export workflows."""
     missing = [
@@ -56,7 +49,6 @@ def require_desktop_capabilities():
             ("PyAutoGUI", pyautogui),
             ("PyGetWindow", gw),
             ("pyperclip", pyperclip),
-            ("keyboard", keyboard),
         )
         if module is None
     ]
