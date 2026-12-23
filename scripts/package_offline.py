@@ -169,7 +169,7 @@ TROUBLESHOOTING:
 - If activation fails, run as Administrator
 - Make sure the path doesn't contain special characters
 
-VERSION: 0.1.1
+VERSION: 0.1.2
 '''
     readme_file.write_text(readme_content, encoding='utf-8')
 

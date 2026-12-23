@@ -606,10 +606,10 @@ def generate_high_confidence_report(high_conf_df, high_conf_stats, total_normal_
         if high_conf_stats:
             f.write("D-VALUE STATISTICS BY SAMPLE TYPE:\n")
             f.write("-" * 40 + "\n")
-            for label, stats in high_conf_stats.items():
-                if isinstance(stats, dict):
+            for label, d_value_stats in high_conf_stats.items():
+                if isinstance(d_value_stats, dict):
                     f.write(f"\n{label}:\n")
-                    for col, col_stats in stats.items():
+                    for col, col_stats in d_value_stats.items():
                         if isinstance(col_stats, dict) and 'count' in col_stats and col_stats['count'] > 0:
                             f.write(f"  {col}: {col_stats['mean']:.4f} ± {col_stats['2sd']:.4f}\n")
                             f.write(f"    Range: {col_stats['range_lower']:.4f} to {col_stats['range_upper']:.4f}\n")

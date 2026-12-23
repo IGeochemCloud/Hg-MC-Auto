@@ -332,7 +332,7 @@ def mcp_command(
 @app.command("release")
 def release_command(
     action: str = typer.Option("help", "--action", "-a", help="Action: check, build, publish, sync."),
-    version: Optional[str] = typer.Option(None, "--version", help="Version tag to publish, e.g. 0.1.1."),
+    version: Optional[str] = typer.Option(None, "--version", help="Version tag to publish, e.g. 0.1.2."),
     message: str = typer.Option("chore: release", "--message", help="Git commit message used by the sync flow."),
 ) -> None:
     """Provide a release workflow for PyPI and GitHub synchronization."""
@@ -356,7 +356,7 @@ def release_command(
 
     if action == "sync":
         if version is None:
-            typer.echo("A version tag is required for sync, e.g. --version 0.1.1", err=True)
+            typer.echo("A version tag is required for sync, e.g. --version 0.1.2", err=True)
             raise typer.Exit(code=1)
         release_app(["sync", "--version", version, "--message", message])
         return

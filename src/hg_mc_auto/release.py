@@ -159,7 +159,7 @@ def app(action: Optional[Union[str, List[str]]] = None) -> None:
 
     parser = argparse.ArgumentParser(description="Release helpers for hg-mc-auto")
     parser.add_argument("action", nargs="?", choices=["check", "build", "publish", "sync", "help"], default="help")
-    parser.add_argument("--version", help="Version tag to sync, e.g. 0.1.1")
+    parser.add_argument("--version", help="Version tag to sync, e.g. 0.1.2")
     parser.add_argument("--message", default="chore: release", help="Git commit message for the release sync")
     parser.add_argument("--dry-run", action="store_true", help="Validate and print the planned steps without executing them.")
     parsed = parser.parse_args(args)
@@ -170,8 +170,8 @@ def app(action: Optional[Union[str, List[str]]] = None) -> None:
         print("  hgmc-release check")
         print("  hgmc-release build")
         print("  hgmc-release publish")
-        print("  hgmc-release sync --version 0.1.1 --message 'release 0.1.1'")
-        print("  hgmc-release sync --version 0.1.1 --dry-run")
+        print("  hgmc-release sync --version 0.1.2 --message 'release 0.1.2'")
+        print("  hgmc-release sync --version 0.1.2 --dry-run")
         return
 
     if parsed.action == "check":

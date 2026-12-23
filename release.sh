@@ -10,7 +10,7 @@
 # This script remains available for local validation and manual publishing.
 #
 # Usage:
-#   ./release.sh 0.1.1 "release 0.1.1"
+#   ./release.sh 0.1.2 "release 0.1.2"
 #
 # The PyPI token is read from the local .env file (gitignored).
 # Create it by copying .env.example to .env and filling in your token.
@@ -21,7 +21,7 @@ MESSAGE="${2:-release ${VERSION:-unknown}}"
 
 if [[ -z "$VERSION" ]]; then
   echo "Usage: $0 <version> [message]" >&2
-  echo "Example: $0 0.1.1 \"release 0.1.1\"" >&2
+  echo "Example: $0 0.1.2 \"release 0.1.2\"" >&2
   exit 1
 fi
 

@@ -169,7 +169,7 @@ echo   Hg-MC-Auto.bat --help              Show help
 echo   Scripts\hgmc.bat list-elements     List supported elements
 echo   Scripts\hgmc.bat workflow --element hg   Show Hg workflow
 echo.
-echo VERSION: 0.1.1
+echo VERSION: 0.1.2
 ) > "%PACKAGE_DIR%\README.txt"
 
 REM Clean up temporary files

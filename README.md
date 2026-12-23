@@ -259,15 +259,15 @@ workflow builds the distribution and uploads it to PyPI automatically using
 #### Publish a new version
 
 ```bash
-# 1. Bump the version in pyproject.toml (e.g. 0.1.1)
+# 1. Bump the version in pyproject.toml (e.g. 0.1.2)
 # 2. Commit and push your changes
-git add . && git commit -m "release 0.1.1"
+git add . && git commit -m "release 0.1.2"
 git push
 # 3. Tag and push (optional, but recommended)
-git tag 0.1.1
-git push origin 0.1.1
+git tag 0.1.2
+git push origin 0.1.2
 # 4. Create a GitHub Release (triggers the workflow)
-gh release create 0.1.1 --title "v0.1.1" --notes "release 0.1.1"
+gh release create 0.1.2 --title "v0.1.2" --notes "release 0.1.2"
 ```
 
 Once the Release is published, the workflow builds and uploads the package to
@@ -378,7 +378,7 @@ MCP-enabled features require Python 3.10 or newer.
 
 ## 5) 🚦 Release status
 
-This project is currently in a release-oriented v0.1.1 state with:
+This project is currently in a release-oriented v0.1.2 state with:
 
 - bilingual CLI support
 - generalized element routing for `hg`, `fe`, and `cd`
